@@ -104,6 +104,17 @@ Why:
 
 ### If you still want Heroku
 
+Start by creating a `Procfile` **inside `duolicious-backend`**. A ready-to-edit template is included in this repo at `Procfile.heroku.example`.
+
+```procfile
+web: ./scripts/start-api.sh
+chat: ./scripts/start-chat.sh
+worker: ./scripts/start-cron.sh
+release: ./scripts/migrate.sh
+```
+
+Replace those commands with the exact startup commands used by backend `api`, `chat`, and `cron` services in `docker-compose.yml`.
+
 Use this architecture:
 
 - **Heroku app** (container or buildpack) for API
@@ -122,6 +133,12 @@ Checklist for Heroku viability:
 4. Verify WebSocket support end-to-end for chat.
 5. Run DB migrations during release phase.
 6. Configure persistent object storage; do not rely on dyno filesystem.
+
+
+Redis note:
+
+- Heroku may not expose the legacy Redis addon in all accounts/regions.
+- Any hosted Redis-compatible provider is fine (Upstash, Redis Cloud, Aiven, etc.) as long as you set `REDIS_URL` and the backend reads Redis from env instead of a hardcoded hostname.
 
 If you want the path with least friction, a single Docker VM or Fly.io/Render-like container-native deployment is usually easier than Heroku for this codebase.
 

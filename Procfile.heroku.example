@@ -1,0 +1,7 @@
+# Copy this into duolicious-backend/Procfile and replace commands with the exact
+# service commands used by api/chat/cron in docker-compose.yml.
+
+web: ./scripts/start-api.sh
+chat: ./scripts/start-chat.sh
+worker: ./scripts/start-cron.sh
+release: ./scripts/migrate.sh
